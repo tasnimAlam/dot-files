@@ -194,3 +194,14 @@
 
 (after! org
   (setq org-startup-folded 'overview))
+
+(after! undo-fu
+  (setq undo-limit 160000
+        undo-strong-limit 1000000
+        undo-outer-limit 8000000))
+
+;; evil-snipe's obsolete `evil-snipe-mode-map' alias makes the *global* modes
+;; own its keymaps, bypassing `evil-snipe-disabled-modes' (e.g. `s' in magit).
+(after! evil-snipe
+  (dolist (mode '(evil-snipe-mode evil-snipe-override-mode))
+    (setq minor-mode-map-alist (assq-delete-all mode minor-mode-map-alist))))
