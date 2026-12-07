@@ -207,7 +207,13 @@ run = "plugin localsend"
 desc = "Send files via LocalSend"
 
 [[mgr.prepend_keymap]]
-on   = ["<A-v>"]
+on   = ["<A-i>"]
 run  = "plugin video-duration"
 desc = "Show total video duration"
+
+[[mgr.prepend_keymap]]
+on   = [ ",", "v" ]
+run  = "plugin video-filter"
+desc = "Show only video files"
+
 
