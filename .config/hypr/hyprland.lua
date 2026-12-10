@@ -295,7 +295,34 @@ bind(mainMod .. " + semicolon", hl.dsp.exec_cmd(script .. "switch"), "Switch win
 
 bind(mainMod .. " + comma", hl.dsp.focus({ monitor = 0 }), "Focus monitor 1")
 bind(mainMod .. " + period", hl.dsp.focus({ monitor = 1 }), "Focus monitor 2")
-bind(mainMod .. " + o", hl.dsp.window.move({ monitor = "+1", follow = true }), "Move window to next monitor")
+-- Move window to the same per-monitor workspace index on the next monitor (4 -> 14 -> 4).
+-- Plain `monitor = "+1"` drops it on whatever workspace that monitor has active.
+local function moveToNextMonitorSameWorkspace()
+	local smw_globals = smw_ok and require("globals")
+	local cur = hl.get_active_monitor()
+	local mons = hl.get_monitors()
+	if not (smw_globals and cur and #mons > 1) then
+		return hl.dispatch(hl.dsp.window.move({ monitor = "+1", follow = true }))
+	end
+	local next_mon
+	for i, m in ipairs(mons) do
+		if m.id == cur.id then next_mon = mons[i % #mons + 1] end
+	end
+	local src = smw_globals.monitor_workspace_map[cur.id] or {}
+	local dst = next_mon and smw_globals.monitor_workspace_map[next_mon.id] or {}
+	local active = cur.active_workspace and cur.active_workspace.name
+	for i, name in ipairs(src) do
+		if name == active and dst[i] then
+			-- A not-yet-existing workspace is created on the current monitor, so pin it to next_mon.
+			hl.dispatch(hl.dsp.window.move({ workspace = dst[i], follow = false }))
+			hl.dispatch(hl.dsp.workspace.move({ workspace = dst[i], monitor = next_mon.name }))
+			return hl.dispatch(hl.dsp.focus({ workspace = dst[i] }))
+		end
+	end
+	hl.dispatch(hl.dsp.window.move({ monitor = "+1", follow = true }))
+end
+
+bind(mainMod .. " + o", moveToNextMonitorSameWorkspace, "Move window to same workspace on next monitor")
 
 -- === Workspaces ===
 
