@@ -40,14 +40,10 @@ end
 
 hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprpaper")
-	-- hl.exec_cmd("mako")
-	-- hl.exec_cmd("waybar")
-	-- hl.exec_cmd("systemctl --user start wayle.service")
 	hl.exec_cmd("hypridle")
 	hl.exec_cmd("kdeconnectd")
 	hl.exec_cmd("systemctl start fprintd")
 	hl.exec_cmd("kdeconnect-indicator")
-	hl.exec_cmd("vicinae server & disown")
 	hl.exec_cmd("fcitx5 -d &")
 	hl.exec_cmd("wl-paste --type text --watch cliphist store") -- store only text data
 	hl.exec_cmd("wl-paste --type image --watch cliphist store") -- store only image data
@@ -342,7 +338,7 @@ bind(mainMod .. " + CTRL + s", hl.dsp.exec_cmd(ipc .. "panel-toggle session"), "
 bind(mainMod .. " + CTRL + a", hl.dsp.exec_cmd(script .. "sinkswitch.sh"), "Audio output")
 bind(mainMod .. " + CTRL + b", hl.dsp.exec_cmd("dmenu-bluetooth"), "Bluetooth")
 bind(mainMod .. " + CTRL + k", hl.dsp.exec_cmd(script .. "dkill"), "Kill process")
-bind(mainMod .. " + CTRL + w", hl.dsp.exec_cmd(script .. "network"), "Network")
+bind(mainMod .. " + CTRL + i", hl.dsp.exec_cmd(script .. "network"), "Network")
 bind(mainMod .. " + CTRL + f", hl.dsp.window.float({ action = "toggle" }), "Toggle floating")
 bind(mainMod .. " + CTRL + m", hl.dsp.exec_cmd("udiskie-dmenu"), "Mount device")
 bind(mainMod .. " + CTRL + h", hl.dsp.exec_cmd(script .. "keybinds"), "Show keybindings")
@@ -355,9 +351,9 @@ bind(mainMod .. " + CTRL + r", hl.dsp.exec_cmd(script .. "record"), "Screen reco
 bind(mainMod .. " + ALT + m", hl.dsp.exec_cmd(script .. "man"), "Man pages")
 
 -- Notes
-bind(mainMod .. " + ALT + n", hl.dsp.exec_cmd(script .. "quicknote"), "Quick note")
-bind(mainMod .. " + ALT + v", hl.dsp.exec_cmd(script .. "viewnote"), "View notes")
-bind(mainMod .. " + ALT + SHIFT + n", hl.dsp.exec_cmd(script .. "rmnote"), "Delete note")
+bind(mainMod .. " + CTRL + n", hl.dsp.exec_cmd(script .. "quicknote"), "Quick note")
+bind(mainMod .. " + CTRL + v", hl.dsp.exec_cmd(script .. "viewnote"), "View notes")
+bind(mainMod .. " + CTRL + SHIFT + n", hl.dsp.exec_cmd(script .. "rmnote"), "Delete note")
 
 -- === Hardware keys ===
 
