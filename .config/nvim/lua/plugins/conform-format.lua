@@ -14,5 +14,6 @@ require("conform").setup({
 		htmlangular = { "prettierd" },
 		rust = { "rustfmt" },
 		go = { "goimports", "gofmt" },
+		sql = { "sql_formatter" },
 	},
 })

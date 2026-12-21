@@ -720,13 +720,6 @@ require("lazy").setup({
 				end,
 				desc = "Dismiss All Notifications",
 			},
-			-- {
-			-- 	"<c-/>",
-			-- 	function()
-			-- 		Snacks.terminal()
-			-- 	end,
-			-- 	desc = "Toggle Terminal",
-			-- },
 			{
 				"<c-_>",
 				function()
@@ -1147,6 +1140,18 @@ require("lazy").setup({
 			{ "<leader>Dc", "<cmd>Sqmeow cancel<cr>", desc = "Cancel" },
 			{ "<leader>Da", "<cmd>Sqmeow add<cr>", desc = "Add Connection" },
 			{ "<leader>Ds", "<cmd>Sqmeow scratch<cr>", desc = "New Scratchpad" },
+		},
+	},
+	{
+		"Owen-Dechow/videre.nvim",
+		cmd = "Videre",
+		dependencies = {
+			"Owen-Dechow/graph_view_yaml_parser", -- Optional: add YAML support
+			"Owen-Dechow/graph_view_toml_parser", -- Optional: add TOML support
+			"a-usr/xml2lua.nvim", -- Optional | Experimental: add XML support
+		},
+		opts = {
+			box_style = "sharp",
 		},
 	},
 })
