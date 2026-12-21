@@ -43,3 +43,6 @@ opt.colorcolumn = "80"
 
 -- Cmd
 vim.cmd.packadd("nvim.undotree")
+
+-- Disable netrw (was set by yazi.nvim before; yazi is now a plain float, see core/keymap.lua)
+vim.g.loaded_netrwPlugin = 1

@@ -215,3 +215,35 @@ map("n", "<Tab>", "<cmd>QuickBuf<CR>", { desc = "QuickBuf" })
 map("n", "<leader><S-t>", "<cmd>QuickBufPinToggle<CR>", { desc = "Pin toggle" })
 map("n", "<S-h>", "<cmd>QuickBufPrevPinned<CR>", { desc = "Prev pinned buffer" })
 map("n", "<S-l>", "<cmd>QuickBufNextPinned<CR>", { desc = "Next pinned buffer" })
+
+-- Yazi in a snacks float; files picked with <Enter> open as buffers
+local function yazi(dir)
+	if vim.fn.executable("yazi") == 0 then
+		vim.notify("yazi not found on PATH", vim.log.levels.ERROR)
+		return
+	end
+	local chooser = vim.fn.tempname()
+	local win = require("snacks").win({ style = "float", width = 0.9, height = 0.9, border = "rounded", enter = true })
+	vim.fn.jobstart({ "yazi", "--chooser-file", chooser, dir or vim.fn.getcwd() }, {
+		term = true,
+		on_exit = function()
+			win:close()
+			local ok, files = pcall(vim.fn.readfile, chooser)
+			os.remove(chooser)
+			for _, f in ipairs(ok and files or {}) do
+				if f ~= "" then
+					vim.cmd.edit(vim.fn.fnameescape(f))
+				end
+			end
+		end,
+	})
+	vim.cmd.startinsert()
+end
+
+map("n", "<leader>n", function()
+	local dir = vim.fn.expand("%:p:h")
+	yazi(vim.fn.isdirectory(dir) == 1 and dir or nil)
+end, { desc = "Yazi (file dir)" })
+map("n", "<leader>cw", function()
+	yazi()
+end, { desc = "Yazi (cwd)" })
