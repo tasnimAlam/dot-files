@@ -196,9 +196,9 @@
   (setq org-startup-folded 'overview))
 
 (after! undo-fu
-  (setq undo-limit 160000
-        undo-strong-limit 1000000
-        undo-outer-limit 8000000))
+  (setq undo-limit 400000           ; 400kb (Doom default)
+        undo-strong-limit 3000000   ; 3mb
+        undo-outer-limit 48000000)) ; 48mb; was 8mb, below Emacs' own 24mb default
 
 ;; evil-snipe's obsolete `evil-snipe-mode-map' alias makes the *global* modes
 ;; own its keymaps, bypassing `evil-snipe-disabled-modes' (e.g. `s' in magit).
