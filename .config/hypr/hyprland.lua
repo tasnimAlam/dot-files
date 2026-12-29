@@ -212,7 +212,7 @@ hl.gesture({
 -- block and the manual `workspace = N, monitor:X` rules (the package owns
 -- workspace<->monitor mapping). Install with:
 --   mkdir -p ~/.config/hypr/plugins
---   git clone -b release/0.56.x https://github.com/zjeffer/split-monitor-workspaces \
+--   git clone -b release/0.57.x https://github.com/zjeffer/split-monitor-workspaces \
 --       ~/.config/hypr/plugins/split-monitor-workspaces
 -- Guarded so the config still loads (with vanilla workspace behavior) if absent.
 
